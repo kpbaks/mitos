@@ -206,6 +206,7 @@
 | nim | ✓ | ✓ | ✓ |  | ✓ |  | `nimlangserver` |
 | nix | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | first available: `nixd` → `nil` |
 | nu | ✓ | ✓ | ✓ |  | ✓ | ✓ | `nu`, `nu-lint` |
+| numbat | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |
 | nunjucks | ✓ |  |  |  |  |  |  |
 | ocaml | ✓ | ✓ | ✓ |  | ✓ | ✓ | `ocamllsp` |
 | ocaml-interface | ✓ |  |  |  |  | ✓ | `ocamllsp` |

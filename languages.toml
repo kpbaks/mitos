@@ -5881,3 +5881,15 @@ language-servers = ["goose"]
 [[grammar]]
 name = "goose"
 source = { git = "https://github.com/aardappel/goose", subpath = "tree-sitter", rev = "96bc6e2d0efaa1dd87ec1b645d9f6a799590c242" }
+
+[[language]]
+name = "numbat"
+scope = "source.numbat"
+injection-regex = "numbat"
+file-types = ["nbt"]
+comment-token = "#"
+indent = { tab-width = 4, unit = "    " }
+
+[[grammar]]
+name = "numbat"
+source = { git = "https://github.com/irevoire/tree-sitter-numbat", rev = "4d9ce55767f7cc2a0ef97dd070de7e4519920607" }

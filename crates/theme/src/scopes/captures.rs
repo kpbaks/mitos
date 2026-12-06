@@ -138,6 +138,7 @@ pub const CAPTURES: &[&str] = &[
     "variable",
     "variable.builtin",
     "variable.builtin.mutable",
+    "variable.definition",
     "variable.mutable",
     "variable.other",
     "variable.other.member",

@@ -1,0 +1,196 @@
+#!/usr/bin/env numbat
+^^^^^^^^^^^^^^^^^^^^^ @comment
+# Compute some kinetic energy
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment
+
+use core::dimensions
+^^^ @keyword.control.import
+#   ^^^^ @namespace
+#       ^^ @punctuation.delimiter
+#         ^^^^^^^^^^ @namespace
+use units::si
+^^^ @keyword.control.import
+#   ^^^^^ @namespace
+#        ^^ @punctuation.delimiter
+#          ^^ @namespace
+
+dimension Velocity = Length / Time
+^^^^^^^^^ @keyword.storage.type
+#         ^^^^^^^^ @type.definition
+#                    ^^^^^^ @type
+#                           ^ @operator
+#                             ^^^^ @type
+
+@metric_prefixes
+^ @attribute
+#^^^^^^^^^^^^^^^ @attribute
+@aliases(joules, J: short)
+^ @attribute
+#^^^^^^^ @attribute
+#       ^ @punctuation.bracket
+#        ^^^^^^ @attribute
+#              ^ @punctuation.delimiter
+#                ^ @attribute
+#                        ^ @punctuation.bracket
+unit joule: Energy = newton meter
+^^^^ @keyword.storage.type
+#    ^^^^^ @variable.definition
+#           ^^^^^^ @type
+#                    ^^^^^^ @variable
+#                           ^^^^^ @variable
+
+let speed: Velocity = 100 km/h
+^^^ @keyword.storage
+#   ^^^^^ @variable.definition
+#          ^^^^^^^^ @type
+#                     ^^^ @constant.numeric
+#                         ^^ @variable
+#                           ^ @operator
+#                            ^ @variable
+let distance = 42 km
+^^^ @keyword.storage
+#   ^^^^^^^^ @variable.definition
+#              ^^ @constant.numeric
+#                 ^^ @variable
+let elapsed = distance / speed
+^^^ @keyword.storage
+#   ^^^^^^^ @variable.definition
+#             ^^^^^^^^ @variable
+#                      ^ @operator
+#                        ^^^^^ @variable
+
+fn kinetic_energy(m: Mass, v: Velocity) -> Energy = 1/2 × m × v^2
+^^ @keyword.function
+#  ^^^^^^^^^^^^^^ @function.definition
+#                ^ @punctuation.bracket
+#                 ^ @variable.parameter
+#                    ^^^^ @type
+#                        ^ @punctuation.delimiter
+#                          ^ @variable.parameter
+#                             ^^^^^^^^ @type
+#                                     ^ @punctuation.bracket
+#                                       ^^ @operator
+#                                          ^^^^^^ @type
+#                                                   ^ @constant.numeric
+#                                                    ^ @operator
+#                                                     ^ @constant.numeric
+#                                                       ^^ @operator
+#                                                          ^ @variable.parameter
+#                                                            ^^ @operator
+#                                                               ^ @variable.parameter
+#                                                                ^ @operator
+#                                                                 ^ @constant.numeric
+
+let energy = if speed > 50 km/h then kinetic_energy(1000 kg, speed) else 0 J
+^^^ @keyword.storage
+#   ^^^^^^ @variable.definition
+#            ^^ @keyword.control.conditional
+#               ^^^^^ @variable
+#                     ^ @operator
+#                       ^^ @constant.numeric
+#                          ^^ @variable
+#                            ^ @operator
+#                             ^ @variable
+#                               ^^^^ @keyword.control.conditional
+#                                    ^^^^^^^^^^^^^^ @function.call
+#                                                  ^ @punctuation.bracket
+#                                                   ^^^^ @constant.numeric
+#                                                        ^^ @variable
+#                                                          ^ @punctuation.delimiter
+#                                                            ^^^^^ @variable
+#                                                                 ^ @punctuation.bracket
+#                                                                   ^^^^ @keyword.control.conditional
+#                                                                        ^ @constant.numeric
+#                                                                          ^ @variable
+
+let kmh = 60 mph -> km/h
+^^^ @keyword.storage
+#   ^^^ @variable.definition
+#         ^^ @constant.numeric
+#            ^^^ @variable
+#                ^^ @operator
+#                   ^^ @variable
+#                     ^ @operator
+#                      ^ @variable
+let mps = 10 m per s
+^^^ @keyword.storage
+#   ^^^ @variable.definition
+#         ^^ @constant.numeric
+#            ^ @variable
+#              ^^^ @keyword.operator
+#                  ^ @variable
+let area = 3 m × 4 m
+^^^ @keyword.storage
+#   ^^^^ @variable.definition
+#          ^ @constant.numeric
+#            ^ @variable
+#              ^^ @operator
+#                 ^ @constant.numeric
+#                   ^ @variable
+let neg = -5 m
+^^^ @keyword.storage
+#   ^^^ @variable.definition
+#         ^ @operator
+#          ^ @constant.numeric
+#            ^ @variable
+let fact = 5!
+^^^ @keyword.storage
+#   ^^^^ @variable.definition
+#          ^ @constant.numeric
+#           ^ @operator
+let sq = 3 m²
+^^^ @keyword.storage
+#   ^^ @variable.definition
+#        ^ @constant.numeric
+#          ^ @variable
+#           ^^ @operator
+let conv = 2 m → cm
+^^^ @keyword.storage
+#   ^^^^ @variable.definition
+#          ^ @constant.numeric
+#            ^ @variable
+#              ^^^ @operator
+#                  ^^ @variable
+let cmp = 1 m < 2 m
+^^^ @keyword.storage
+#   ^^^ @variable.definition
+#         ^ @constant.numeric
+#           ^ @variable
+#             ^ @operator
+#               ^ @constant.numeric
+#                 ^ @variable
+let hexa = 0xFF
+^^^ @keyword.storage
+#   ^^^^ @variable.definition
+#          ^^^^ @constant.numeric
+let flt = 3.14e-2
+^^^ @keyword.storage
+#   ^^^ @variable.definition
+#         ^^^^^^^ @constant.numeric
+let truth = true
+^^^ @keyword.storage
+#   ^^^^^ @variable.definition
+#           ^^^^ @constant.builtin.boolean
+let msg = "hi \"there\""
+^^^ @keyword.storage
+#   ^^^ @variable.definition
+#         ^^^^ @string
+#             ^^ @constant.character.escape
+#               ^^^^^ @string
+#                    ^^ @constant.character.escape
+#                      ^ @string
+print("energy = {energy}")
+^^^^^ @function.builtin
+#    ^ @punctuation.bracket
+#     ^^^^^^^^^^^^^^^^^^^ @string
+#                        ^ @punctuation.bracket
+assert_eq(2 + 2, 4)
+^^^^^^^^^ @function.builtin
+#        ^ @punctuation.bracket
+#         ^ @constant.numeric
+#           ^ @operator
+#             ^ @constant.numeric
+#              ^ @punctuation.delimiter
+#                ^ @constant.numeric
+#                 ^ @punctuation.bracket
+
