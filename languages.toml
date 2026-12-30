@@ -19,6 +19,7 @@ beancount-language-server = { command = "beancount-language-server" }
 bicep-langserver = { command = "bicep-langserver" }
 biome-lsp-proxy = { command = "biome", args = ["lsp-proxy"] }
 bitbake-language-server = { command = "bitbake-language-server" }
+blood = { command = "blood", args = ["lsp"] }
 buck2 = { command = "buck2", args = ["lsp"] }
 buf = { command = "buf", args = ["lsp", "serve", "--timeout", "0"] }
 c3-lsp = { command = "c3-lsp" }
@@ -5914,6 +5915,20 @@ language-servers = ["strz"]
 [[grammar]]
 name = "structurizr"
 source = { git = "https://github.com/sinon/tree-sitter-structurizr", rev = "301152e1207534e792c0cd0aaea3436e2e26984c", subpath = "crates/strz-grammar" }
+
+[[language]]
+name = "blood"
+scope = "source.blood"
+injection-regex = "blood"
+file-types = ["blood"]
+roots = ["workspace.blood", "package.blood"]
+comment-tokens = ["//", "///"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["blood"]
+
+[[grammar]]
+name = "blood"
+source = { git = "https://github.com/anomalyco/tree-sitter-blood", rev = "53868306130cb4039580b2d12bf9d57684f93ab8" }
 
 [[language]]
 name = "goose"

@@ -95,6 +95,12 @@
     "url": "https://github.com/EmranMR/tree-sitter-blade/archive/b5291d1ba207a8ebb8383b2ecb8a8a6535210a50.tar.gz",
     "hash": "sha256-KEp1L32EgFFcGN/xSRLlH1LNXwPweSL9LMg4s9kjMas="
   },
+  "blood": {
+    "git": "https://github.com/anomalyco/tree-sitter-blood",
+    "rev": "53868306130cb4039580b2d12bf9d57684f93ab8",
+    "url": "https://github.com/anomalyco/tree-sitter-blood/archive/53868306130cb4039580b2d12bf9d57684f93ab8.tar.gz",
+    "hash": "sha256-a4fxD7FJE/+nzg7cNbd0RL9mWo8mNbEam0+R4YL1H6o="
+  },
   "blueprint": {
     "git": "https://gitlab.com/gabmus/tree-sitter-blueprint",
     "rev": "355ef84ef8a958ac822117b652cf4d49bac16c79",

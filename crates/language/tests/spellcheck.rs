@@ -41,6 +41,16 @@ fn assert_scope(language: &str, text: &str, checked: &[&str], skipped: &[&str]) 
 }
 
 #[test]
+fn blood_checks_comments_but_not_strings_or_code() {
+    assert_scope(
+        "blood",
+        "/// Documentation prose\n// Ordinary comment\nfn example() {\n    let value = \"unrelatedstring\"\n}\n",
+        &["Documentation", "prose", "Ordinary", "comment"],
+        &["example", "value", "unrelatedstring"],
+    );
+}
+
+#[test]
 fn python_checks_docstrings_after_comments_and_preserves_comment_coverage() {
     assert_scope(
         "python",

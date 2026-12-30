@@ -1,0 +1,33 @@
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+fn sum(
+    a: i32,
+    b: i32,
+) -> i32 {
+    if true {
+        a + b
+    } else {
+        0
+    }
+}
+
+fn main() {
+    let values = [
+        1,
+        2,
+    ]
+    let point = Point {
+        x: 1,
+        y: 2,
+    }
+    let total = sum(
+        point.x,
+        point.y,
+    )
+    let message = """
+        preserved
+    """
+}

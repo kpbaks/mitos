@@ -232,6 +232,18 @@ macro_rules! fold_case {
 }
 
 fold_case!(
+    blood_folds,
+    "blood",
+    "struct Point {\n    x: i32,\n    y: i32,\n}\n\nfn main() {\n    if true {\n        let values = [\n            1,\n            2,\n        ]\n    }\n}\nfn after() {}\n",
+    [
+        "struct Point {\n    x: i32,\n    y: i32,\n}",
+        "{\n    if true {\n        let values = [\n            1,\n            2,\n        ]\n    }\n}",
+        "{\n        let values = [\n            1,\n            2,\n        ]\n    }",
+        "[\n            1,\n            2,\n        ]"
+    ]
+);
+
+fold_case!(
     zig_folds,
     "zig",
     "fn run() void {\n    if (true) {\n        work();\n    }\n}\nconst after = 1;\n",

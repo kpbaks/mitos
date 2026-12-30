@@ -1,0 +1,35 @@
+/// Documentation
+// ^^^ @comment.block.documentation
+struct Point {
+//     ^^^^^ @type
+    x: i32,
+//  ^ @variable.other.member
+//     ^^^ @type.builtin
+}
+
+fn double(value: i32) -> i32 {
+// ^^^^^^ @function
+//        ^^^^^ @variable.parameter
+    let result = value + 42
+//  ^^^ @keyword
+//                       ^^ @constant.numeric
+    if true { return result }
+//  ^^ @keyword.control
+//     ^^^^ @constant.builtin.boolean
+//            ^^^^^^ @keyword.control
+}
+
+fn main() {
+    let p = Point { x: 1 }
+//          ^^^^^ @constructor
+    double(p.x)
+//  ^^^^^^ @function.call
+//           ^ @variable.other.member
+    let s = "hello $name ${double(1)}\n"
+//           ^^^^^ @string
+//                 ^^^^^ @variable
+//                         ^^^^^^ @function.call
+//                                   ^^ @constant.character.escape
+    let raw = r#"text"#
+//            ^^^^^^^^ @string
+}

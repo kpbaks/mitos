@@ -600,6 +600,31 @@ mod tests {
     use lsp_client::UriExt as _;
 
     #[test]
+    fn blood_workspace_root_includes_nested_packages() {
+        let root = tempfile::tempdir().unwrap();
+        let package = root.path().join("member");
+        std::fs::create_dir(&package).unwrap();
+        std::fs::write(root.path().join("workspace.blood"), "").unwrap();
+        std::fs::write(package.join("package.blood"), "").unwrap();
+        let config = language::loader::default_lang_config();
+        let blood = config
+            .language
+            .iter()
+            .find(|lang| lang.language_id == "blood")
+            .unwrap();
+        assert_eq!(
+            super::find_lsp_workspace(
+                package.to_str().unwrap(),
+                &blood.roots,
+                &[],
+                root.path(),
+                false
+            ),
+            Some(root.path().to_owned())
+        );
+    }
+
+    #[test]
     fn fallback_workspace_has_a_matching_root_uri() {
         let outside = tempfile::tempdir().unwrap();
         let language = serde_json::from_value(serde_json::json!({

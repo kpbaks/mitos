@@ -1,0 +1,6 @@
+Workspace {
+// ^^^^^^^ @constructor
+    members: ["app", "lib"],
+//  ^^^^^^^ @variable.other.member
+//            ^^^ @string
+}

@@ -1,0 +1,7 @@
+Package {
+// ^^^^^ @constructor
+    name: "example",
+//  ^^^^ @variable.other.member
+//        ^^^^^^^^^ @string
+    version: "0.1.0",
+}
